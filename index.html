@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>The DM Follow-Up System · Innovation with Ashley</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pinyon+Script&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy: #800020;
+    --forest:   #366049;
+    --cream:    #f5e6d3;
+    --gold:     #d4af37;
+    --charcoal: #36454f;
+    --card:     #faf0df;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--forest); font-weight: 600; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+  a:hover { color: var(--burgundy); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: var(--burgundy);
+    color: var(--cream);
+    text-align: center;
+    padding: 84px 24px 72px;
+  }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 26px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(40px, 7vw, 68px);
+    line-height: 1.12;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .hero h1 .script {
+    font-family: 'Pinyon Script', cursive;
+    font-weight: 400;
+    font-size: clamp(48px, 8.5vw, 84px);
+    color: var(--gold);
+    display: inline-block;
+    padding: 0 6px;
+  }
+  .gold-rule {
+    width: 72px; height: 2px;
+    background: var(--gold);
+    margin: 30px auto;
+  }
+  .hero .sub {
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--cream);
+    opacity: .94;
+  }
+
+  /* ---------- Nav ---------- */
+  nav.toc {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(245, 230, 211, .96);
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid var(--gold);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 26px;
+    padding: 13px 18px;
+  }
+  nav.toc a {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+  nav.toc a:hover { color: var(--forest); }
+
+  /* ---------- Layout ---------- */
+  main { max-width: 800px; margin: 0 auto; padding: 24px 22px 40px; }
+  section { padding: 58px 0 6px; }
+  .kicker {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .26em;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(30px, 5vw, 40px);
+    color: var(--burgundy);
+    line-height: 1.18;
+    margin-bottom: 18px;
+  }
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 23px;
+    color: var(--burgundy);
+    margin: 40px 0 12px;
+  }
+  h4 {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin: 28px 0 10px;
+  }
+  p { margin-bottom: 16px; }
+  .lead { font-size: 18px; }
+  ul.clean, ol.clean { margin: 0 0 18px 22px; }
+  ul.clean li, ol.clean li { margin-bottom: 10px; }
+  strong { color: var(--burgundy); }
+
+  /* ---------- Components ---------- */
+  .bubble {
+    background: var(--card);
+    border: 1px solid rgba(128, 0, 32, .18);
+    border-radius: 4px 20px 20px 20px;
+    padding: 18px 22px;
+    margin: 14px 0 20px;
+    max-width: 640px;
+  }
+  .bubble p { margin-bottom: 12px; }
+  .bubble p:last-child { margin-bottom: 0; }
+  .chip {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    border-radius: 100px;
+    padding: 3px 12px;
+    margin: 0 6px 8px 0;
+  }
+  .chip.voice { background: var(--burgundy); color: var(--cream); }
+  .chip.typed { background: transparent; color: var(--forest); border: 1.5px solid var(--forest); }
+  .chip.day   { background: transparent; color: var(--charcoal); border: 1.5px solid rgba(54, 69, 79, .45); }
+  .chip.park  { background: var(--charcoal); color: var(--cream); }
+  .ph {
+    color: var(--forest);
+    font-weight: 600;
+    background: rgba(54, 96, 73, .1);
+    border-radius: 5px;
+    padding: 0 5px;
+  }
+  .note {
+    border-left: 3px solid var(--gold);
+    padding: 4px 0 4px 18px;
+    margin: 20px 0 24px;
+    font-size: 15.5px;
+  }
+  .note p:last-child { margin-bottom: 0; }
+
+  /* flow stepper */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 26px 0 10px;
+  }
+  .flow .step {
+    background: var(--card);
+    border: 1px solid rgba(128, 0, 32, .22);
+    border-radius: 100px;
+    padding: 7px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--charcoal);
+    white-space: nowrap;
+  }
+  .flow .arrow { color: var(--gold); font-weight: 700; }
+
+  /* cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 22px 0; }
+  .card {
+    background: var(--card);
+    border-top: 2px solid var(--gold);
+    border-radius: 0 0 12px 12px;
+    padding: 18px 20px;
+    font-size: 15px;
+  }
+  .card b { display: block; color: var(--burgundy); font-size: 15.5px; margin-bottom: 6px; }
+
+  /* stage header */
+  .stage-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: var(--forest);
+    border-radius: 100px;
+    padding: 4px 14px;
+    margin-bottom: 8px;
+  }
+
+  /* details / accordions */
+  details {
+    background: var(--card);
+    border: 1px solid rgba(54, 69, 79, .18);
+    border-radius: 10px;
+    padding: 0;
+    margin: 0 0 12px;
+  }
+  details summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 15px 20px;
+    font-weight: 600;
+    color: var(--forest);
+    font-size: 16px;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before { content: "+"; color: var(--gold); font-weight: 700; margin-right: 12px; }
+  details[open] summary::before { content: "–"; }
+  details .inner { padding: 2px 20px 16px; }
+  details .inner .bubble { background: var(--cream); }
+
+  /* tables */
+  .tablewrap { overflow-x: auto; margin: 20px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 480px; }
+  th {
+    text-align: left;
+    font-size: 12.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    border-bottom: 2px solid var(--gold);
+    padding: 8px 14px 8px 0;
+  }
+  td { border-bottom: 1px solid rgba(54, 69, 79, .16); padding: 10px 14px 10px 0; vertical-align: top; }
+  td code {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .06em;
+    color: var(--forest);
+    background: rgba(54, 96, 73, .1);
+    border-radius: 5px;
+    padding: 1px 8px;
+    white-space: nowrap;
+  }
+
+  /* deep blocks */
+  .deep {
+    background: var(--burgundy);
+    color: var(--cream);
+    border-radius: 16px;
+    padding: 40px 34px;
+    margin: 34px 0;
+  }
+  .deep h3 { color: var(--gold); margin-top: 0; }
+  .deep strong { color: var(--gold); }
+  .deep ul { margin: 0 0 0 20px; }
+  .deep li { margin-bottom: 12px; }
+  .deep.forest { background: var(--forest); }
+  .deep.forest h3 { color: var(--cream); }
+  .deep.forest strong { color: var(--gold); }
+
+  /* section divider */
+  .divider { width: 100%; max-width: 800px; margin: 30px auto 0; border: none; border-top: 1px solid var(--gold); opacity: .55; }
+
+  /* footer */
+  footer {
+    background: var(--charcoal);
+    color: var(--cream);
+    text-align: center;
+    padding: 54px 24px;
+    margin-top: 70px;
+  }
+  footer .fscript {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 34px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 10px;
+  }
+  footer p { font-size: 14px; opacity: .92; max-width: 520px; margin: 0 auto 8px; }
+  footer .brand { letter-spacing: .28em; text-transform: uppercase; font-size: 12px; font-weight: 600; margin-top: 18px; }
+
+  @media (max-width: 560px) {
+    .deep { padding: 30px 22px; }
+    .bubble { padding: 15px 17px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">Innovation with Ashley</p>
+  <h1>The DM <span class="script">Follow-Up</span> System</h1>
+  <div class="gold-rule"></div>
+  <p class="sub">The whole pipeline sells two clicks: watch the masterclass, then join the $99 Discovery. You're the guide, not the presentation. This page walks the system start to finish: the posture, the stages, the scripts, &amp; the daily rhythm that keeps it all moving.</p>
+</header>
+
+<nav class="toc">
+  <a href="#philosophy">Philosophy</a>
+  <a href="#pipeline">Pipeline</a>
+  <a href="#stages">The 6 Stages</a>
+  <a href="#questions">Common Questions</a>
+  <a href="#lanes">Special Lanes</a>
+  <a href="#rhythm">Daily Rhythm</a>
+  <a href="#rules">The Don't List</a>
+</nav>
+
+<main>
+
+<!-- ==================== 01 PHILOSOPHY ==================== -->
+<section id="philosophy">
+  <p class="kicker">01 /</p>
+  <h2>Posture is the whole game</h2>
+  <p class="lead">Inbound leads only. Nobody gets messaged who didn't raise their hand first. From there, posture means managing the energy of the conversation, not having perfect words.</p>
+
+  <div class="cards">
+    <div class="card"><b>Text like a friend</b>Short. One idea per message. No paragraphs. Grade 3-4 reading level; if she has to reread it, rewrite it.</div>
+    <div class="card"><b>End with a question</b>Always, except when closing a convo out. Open loops die quietly; a question keeps the lead moving.</div>
+    <div class="card"><b>Whoever asks, leads</b>The person asking questions is leading. If you're explaining, you've switched seats.</div>
+    <div class="card"><b>Pull away when they do</b>"No worries at all" &amp; space. Never chase. Your time &amp; energy are valuable; act like it, kindly.</div>
+    <div class="card"><b>Sell two clicks</b>You're not selling Enagic in the DMs. Watch the training, then join the Discovery. The system does the rest.</div>
+    <div class="card"><b>Follow-up is leadership</b>Assume nobody comes back on their own. Busy isn't a no. Most people need several touches before a yes.</div>
+  </div>
+
+  <details>
+    <summary>The mindset anchors (read when follow-up starts feeling heavy)</summary>
+    <div class="inner">
+      <ul class="clean">
+        <li><strong>Be as brave as the people who need you.</strong> Nobody watches a training about changing their life because their life is perfect. They raised their hand. Following up is answering it.</li>
+        <li><strong>You can't say the wrong thing to the right person, &amp; you can't say the right thing to the wrong person.</strong> Release the outcome. Stay addicted to the activity.</li>
+        <li><strong>Whoever talks less holds the posture.</strong> Short messages. Real questions. No essays.</li>
+        <li><strong>Use the tool, don't be the tool.</strong> You are not the masterclass, the comp plan, or the water science. You're the guide who opens the door.</li>
+        <li><strong>Don't confuse people.</strong> Confused people don't decide. One idea per message, their words not yours.</li>
+        <li><strong>A no today is "not right now."</strong> People don't change; circumstances do. That's why parked leads get a monthly touch, &amp; why the door always closes warm.</li>
+        <li><strong>Nice stands for "nobody is caring enough."</strong> Saying the honest thing with love serves her better than being agreeable &amp; vague.</li>
+        <li><strong>Commit first; the how reveals itself.</strong> For them at the close, &amp; for you every morning you don't feel like doing the sweep.</li>
+        <li><strong>Whatever excuse you buy from yourself, you'll buy from a prospect.</strong> The inner work is sales training.</li>
+        <li><strong>Permission to suck.</strong> Anything worth doing is worth doing poorly at first. 80% of success is showing up again.</li>
+        <li><strong>Believe in the possibility, not the probability.</strong> The probabilities reveal themselves. Your job is to believe people are capable of more.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<hr class="divider">
+
+<!-- ==================== 02 PIPELINE ==================== -->
+<section id="pipeline">
+  <p class="kicker">02 /</p>
+  <h2>The pipeline</h2>
+  <p class="lead">Every conversation, ask one question: <strong>which stage are they on?</strong> That tells you the next move. Never skip a stage, never explain the whole business in the DMs.</p>
+
+  <div class="flow">
+    <span class="step">New lead</span><span class="arrow">→</span>
+    <span class="step">Light connect</span><span class="arrow">→</span>
+    <span class="step">Masterclass sent</span><span class="arrow">→</span>
+    <span class="step">They watch</span><span class="arrow">→</span>
+    <span class="step">Relate</span><span class="arrow">→</span>
+    <span class="step">$99 Discovery</span><span class="arrow">→</span>
+    <span class="step">Sign-up link</span><span class="arrow">→</span>
+    <span class="step">Signed up 🎉</span>
+  </div>
+
+  <p class="note">Masterclass: <a href="https://ashley-marie.ca/innovation">ashley-marie.ca/innovation</a> (48 minutes). Use it wherever a script mentions the training.</p>
+
+  <h3>Three layers, one voice</h3>
+  <ul class="clean">
+    <li><strong>Automation owns speed.</strong> The first 24 hours, instant delivery, the yes-catching. It never argues, never relates, never closes. The machine opens doors.</li>
+    <li><strong>You own depth.</strong> The moment a real reply lands, the human conversation starts &amp; no robot talks over it. Relating, the $99 step, &amp; the call are human-only. You close the doors.</li>
+    <li><strong>Email owns persistence.</strong> The slow drumbeat that survives closed Messenger windows &amp; parked DMs. No 24-hour rule, no algorithm in between.</li>
+  </ul>
+
+  <h3>Cadence rules</h3>
+  <div class="cards">
+    <div class="card"><b>2 to 3 follow-ups per stage</b>Then the lead gets parked. Parked ≠ deleted: parked leads get one re-engagement touch a month later.</div>
+    <div class="card"><b>The 2-day rhythm</b>If a message shows "Seen" with no reply, the next follow-up goes out 2 days later.</div>
+    <div class="card"><b>Scroll up first</b>Before any follow-up, check what stage they're actually at &amp; what was already said.</div>
+    <div class="card"><b>Define the next conversation</b>"Check back next month" gets a date AND a purpose: "When I check in on the 1st, is that you ready to start, or still weighing it?" Ambiguity is the enemy.</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ==================== 03 STAGES ==================== -->
+<section id="stages">
+  <p class="kicker">03 /</p>
+  <h2>The six stages, script by script</h2>
+  <p class="lead">Every lead has a stage, every stage has a ladder. The daily decision shrinks to: what stage, which rung.</p>
+
+  <!-- Stage 1 -->
+  <span class="stage-tag">Stage 1 · NEW</span>
+  <h3>New lead</h3>
+  <p>They filled out the form or replied to an ad. They're curious, not committed. Goal: start a real conversation, not deliver a pitch.</p>
+
+  <h4>First touch · connect before you pitch</h4>
+  <p><span class="chip voice">Voice note</span> A voice note in the first touch or two feels personal &amp; lands warmer than text. No link yet. Say hello, mirror what they wrote, open with one real question:</p>
+  <div class="bubble">
+    <p>Hey <span class="ph">[NAME]</span>, it's Ashley! Just wanted to pop in and say hi. It's so nice to virtually meet you, and thank you for taking the time to fill out the form. So I saw you're hoping for <span class="ph">[their words: more time / more freedom / better income]</span>, and I really get that. It's honestly where a lot of us start, that quiet feeling that there's got to be more than this. So I just want you to know, I see you, I'm really glad you're here, and I'm here for any questions that come up as you go. <span class="ph">[One real question from their form.]</span></p>
+  </div>
+  <p>End on a genuine question pulled from their form, so it's a conversation &amp; not a broadcast:</p>
+  <ul class="clean">
+    <li>Family mentioned → "You mentioned your family, do you have kids?"</li>
+    <li>Debt / money → "Can I ask, what would being out of debt actually free you up to do?"</li>
+    <li>Two jobs / long hours → "How long have you been working the two jobs?"</li>
+    <li>Career / next move → "How long have you been in <span class="ph">[their field]</span>?"</li>
+    <li>Just exploring → "What made you fill out the form today?"</li>
+  </ul>
+  <p class="note">Voice-note mechanics: a spoken link can't be clicked, so when the link does come, drop it as a text right under the note. The masterclass goes out a message or two later, once they reply &amp; there's a little rapport. Connect first, link second.</p>
+
+  <p><span class="chip typed">Typed alternative</span> if a voice note isn't possible:</p>
+  <div class="bubble">
+    <p>Hey <span class="ph">[NAME]</span>! Just saw your form come through about building something online for yourself. Love that you're exploring what's possible 😁</p>
+    <p>Curious, what caught your attention?</p>
+  </div>
+
+  <h4>They answer → one light qualifier</h4>
+  <div class="bubble"><p>Got it. Are you working full time right now, or looking at this more on the side?</p></div>
+  <div class="bubble"><p>Okay nice. Have you looked into online business before, or is this brand new territory?</p></div>
+
+  <h4>Then the permission ask</h4>
+  <div class="bubble">
+    <p>Honestly, the best way to see what this actually is: there's a free 48-min training that walks through the whole model step by step, way better than I could in the DMs.</p>
+    <p>If I send it over, will you watch it?</p>
+  </div>
+
+  <h4>They say yes → watch-by commitment BEFORE the link</h4>
+  <div class="bubble">
+    <p>Love it. It's 48 minutes, so worth saving for when you can actually pay attention. When can you realistically watch it by?</p>
+  </div>
+  <p>They name a day. Then the keep-your-word frame, held warmly:</p>
+  <div class="bubble">
+    <p>Perfect. One thing about me: I follow up when I say I will 😁 So I'll check in <span class="ph">[their day]</span> evening &amp; I'll take you at your word. Here it is:</p>
+    <p><a href="https://ashley-marie.ca/innovation">ashley-marie.ca/innovation</a></p>
+    <p>It walks through how the model works &amp; what it could look like if you built something yourself.</p>
+  </div>
+  <p class="note">Why this order: a naked link is cheap &amp; cheap links don't get watched. A stated watch-by day is a micro-commitment, &amp; the friction it adds filters for real ones. If they blow through their own date twice, that tells you the truth early, &amp; the ladder parks them honestly.</p>
+  <p>If the conversation is hot &amp; they're clearly watching tonight, the short version works too:</p>
+  <div class="bubble"><p>I'll check back around <span class="ph">[SPECIFIC TIME, e.g. 8:15]</span> to see what stood out. Sound good?</p></div>
+  <p>The weird specific time puts the watch on their calendar without asking for anything. Put the check-in in your own calendar &amp; actually do it. Boundaries only work if they're real.</p>
+
+  <details>
+    <summary>Fallback: link in the first touch (broken start-button form leads)</summary>
+    <div class="inner">
+      <p>A fallback, not the default. Use only when they explicitly ask for the link or clearly never got the masterclass because the form's start-today automation is broken. Mirror their two form answers back so it reads personal, send the link + runtime, &amp; end by asking WHEN they'll watch, not "watch it whenever."</p>
+      <div class="bubble">
+        <p>Hi <span class="ph">[NAME]</span>! So glad you filled this out.</p>
+        <p>You said <span class="ph">[their Q1 answer]</span> &amp; that <span class="ph">[their Q2 answer]</span> has been on your mind. That's exactly what the masterclass walks you through.</p>
+        <p>It's about 48 minutes: <a href="https://ashley-marie.ca/innovation">ashley-marie.ca/innovation</a></p>
+        <p>When do you think you could sit down &amp; watch it this week?</p>
+      </div>
+      <p>If the delay was on your end, open with one honest clause &amp; no apology: "Popping back in, I was away all weekend at a self-development thing, so I'm just getting to you now." Then straight into the mirror + link.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Stage 1 follow-up ladder (no reply to first touch)</summary>
+    <div class="inner">
+      <p><span class="chip day">FU1 · 2 days</span></p>
+      <div class="bubble"><p>Hey <span class="ph">[NAME]</span>! Circling back on your form from the other day. You seemed serious about creating something of your own. Still on your mind, or has life taken over this week?</p></div>
+      <p><span class="chip day">FU2 · 2 days later</span></p>
+      <div class="bubble"><p>Hey <span class="ph">[NAME]</span>, let me know if you're still looking at this or if I should mark you off my list 😉</p></div>
+      <p><span class="chip day">FU3 · 2 days later</span> <span class="chip park">then park</span></p>
+      <div class="bubble"><p>Since I haven't heard back, I'll close this out for now. Rooting for you &amp; wishing you all the best 💕</p></div>
+    </div>
+  </details>
+
+  <!-- Stage 2 -->
+  <span class="stage-tag">Stage 2 · MC SENT</span>
+  <h3>Masterclass sent, not watched</h3>
+  <details>
+    <summary>Stage 2 follow-up ladder</summary>
+    <div class="inner">
+      <p><span class="chip day">FU1 · day after sending</span></p>
+      <div class="bubble"><p>Hey <span class="ph">[NAME]</span>! Did you get a chance to press play on the training yet?</p></div>
+      <p><span class="chip day">FU2 · 2 days later</span></p>
+      <div class="bubble"><p>Hey <span class="ph">[NAME]</span>, let me know if you're still looking at this or if I should mark you off the list</p></div>
+      <p><span class="chip day">FU3 · 2 days later</span> <span class="chip park">then park</span></p>
+      <div class="bubble"><p>Hi <span class="ph">[NAME]</span>, I'm marking you off my list for now, but I'm rooting for you &amp; wishing you all the best that life has to offer</p></div>
+    </div>
+  </details>
+
+  <!-- Stage 3 -->
+  <span class="stage-tag">Stage 3 · WATCHED</span>
+  <h3>They watched</h3>
+  <p><strong>This is the most important message in the whole system.</strong> One question, nothing added. Same day, every time.</p>
+  <p><span class="chip typed">Already in convo</span></p>
+  <div class="bubble"><p>Hey <span class="ph">[NAME]</span>! Just saw you made time for the masterclass 😁 What did you like best?</p></div>
+  <p><span class="chip typed">No existing chat open</span> (they came through automation):</p>
+  <div class="bubble">
+    <p>Hey <span class="ph">[NAME]</span>! Saw you registered for the masterclass on building a simple online business. Love that you carved out the time.</p>
+    <p>What did you like best so far?</p>
+  </div>
+
+  <h4>The relate step</h4>
+  <p>They tell you what they liked. Your only job: find out why it matters to them. Don't add your thoughts. Don't close. Just dig, gently:</p>
+  <div class="bubble"><p>Why's that important to you?</p></div>
+  <div class="bubble"><p>What would that change for you, honestly?</p></div>
+  <div class="bubble"><p>How long have you been feeling that pull?</p></div>
+  <p>Keep going until you can see the real reason they watched. Their words are your ammunition for the next step. Then one of two moves:</p>
+  <p><strong>The authority statement</strong> (when they've opened up). Send it &amp; say nothing else. Let them answer.</p>
+  <div class="bubble"><p>Sounds to me like you're ready for the next step.</p></div>
+  <p><strong>The warm bridge</strong> (when it's good but not glowing):</p>
+  <div class="bubble"><p>Honestly, it sounds like this could be a real fit for you &amp; what you're wanting to build. Want to hear what next steps look like?</p></div>
+
+  <details>
+    <summary>Stage 3 follow-up ladder (watched, then went quiet)</summary>
+    <div class="inner">
+      <p><span class="chip day">FU1 · 2 days</span></p>
+      <div class="bubble"><p>Hey <span class="ph">[NAME]</span>, when we first connected you seemed genuinely lit up about building something of your own. Is that still something you want, or have priorities shifted?</p></div>
+      <p><span class="chip day">FU2 · 2 days later</span></p>
+      <div class="bubble"><p>Just checking in before I close things out on my end. Still looking at this, or should I mark you off the list?</p></div>
+      <p><span class="chip day">FU3 · 2 days later</span> <span class="chip park">then park</span></p>
+      <div class="bubble"><p>Since I haven't heard back, I'll assume now's not the right time. Marking you off my list, but rooting for you &amp; wishing you all the best 💕</p></div>
+    </div>
+  </details>
+
+  <!-- Stage 4 -->
+  <span class="stage-tag">Stage 4 · NEXT STEPS</span>
+  <h3>Introducing the $99 Discovery</h3>
+  <p>Send this as a <strong>voice note</strong>. Always give context first so it gets opened:</p>
+  <div class="bubble"><p>Okay, one sec, easier to say this than type it 😁</p></div>
+  <p><span class="chip voice">Voice note</span> Talk like a friend, use your hands, don't read it flat:</p>
+  <div class="bubble">
+    <p>So if you can see yourself building something that gives you more <span class="ph">[their words: time / freedom / income]</span>, the next step is our introductory training inside the online platform.</p>
+    <p>It's a one-time $99 &amp; it gives you full access to the training system, a behind-the-scenes look at the company &amp; the product line we work with, the step-by-step breakdown of the automated business model, &amp; a 1:1 strategy call to answer your personal questions &amp; make sure it's actually a good fit.</p>
+    <p>That way you have everything you need to decide if this is your path. No pressure either way.</p>
+  </div>
+  <p>Then close softly (pick one, typed):</p>
+  <div class="bubble"><p>If this feels right, I can send the sign-up link over. How does that sound?</p></div>
+  <div class="bubble"><p>Could you see yourself diving into the platform this week?</p></div>
+
+  <details>
+    <summary>Stage 4 follow-up ladder (went quiet after next steps)</summary>
+    <div class="inner">
+      <p><span class="chip day">FU1 · 2 days</span> Personalize from their form &amp; their "why":</p>
+      <div class="bubble"><p>Hey <span class="ph">[NAME]</span>! Circling back as I set my call calendar for next week. Want me to save you a spot for a strategy call, or should I check back in a couple weeks?</p></div>
+      <p><span class="chip day">FU2 · 2 days later</span></p>
+      <div class="bubble">
+        <p>Hey <span class="ph">[NAME]</span>, when we last talked you were genuinely excited about creating income online so you could <span class="ph">[THEIR GOAL]</span>.</p>
+        <p>Just curious, what's the biggest thing holding you back from the next step? No judgment at all, clarity helps either way.</p>
+      </div>
+      <p><span class="chip day">FU3 · 2 days later</span> <span class="chip park">then park</span></p>
+      <div class="bubble"><p>Since I haven't heard back, I'll assume this isn't aligned right now. Wishing you all the best, &amp; my door's open if things shift down the road 💕</p></div>
+    </div>
+  </details>
+
+  <!-- Stage 5 -->
+  <span class="stage-tag">Stage 5 · LINK SENT</span>
+  <h3>Sign-up link sent</h3>
+  <p>Only send the link after they confirm interest:</p>
+  <div class="bubble">
+    <p>Perfect! Here's your sign-up link:</p>
+    <p><span class="ph">[DISCOVERY SIGN-UP LINK]</span></p>
+    <p>Once you're in, we'll book your 1:1 strategy call so you hit the ground running. I'll check in at <span class="ph">[SPECIFIC TIME]</span> to make sure you're all set up.</p>
+  </div>
+
+  <details>
+    <summary>Stage 5 follow-up ladder</summary>
+    <div class="inner">
+      <p><span class="chip day">FU1 · same day or next morning</span></p>
+      <div class="bubble"><p>Hey <span class="ph">[NAME]</span>! Quick check, did the link click through okay? You seemed excited to get started, so I wanted to make sure tech didn't get in the way 🤔</p></div>
+      <p><span class="chip day">FU2 · 2 days later</span></p>
+      <div class="bubble"><p>Circling back in case you wanted help or clarity on the next step. Are you ready to build something that gives you more <span class="ph">[time / freedom / income]</span>?</p></div>
+      <p><span class="chip day">FU3 · 2 days later</span> <span class="chip park">then park</span></p>
+      <div class="bubble">
+        <p>Hey <span class="ph">[NAME]</span>, since I haven't heard from you I'll assume the timing's off or priorities have shifted. I'm going to focus my energy on the people taking action, so I'll take you off my list for now.</p>
+        <p>Wishing you all the best 💕</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- Stage 6 -->
+  <span class="stage-tag">Stage 6 · SIGNED UP 🎉</span>
+  <h3>They signed up</h3>
+  <p>Send after the $99 notification comes through:</p>
+  <div class="bubble">
+    <p><span class="ph">[NAME]</span>!! Huge congrats on grabbing your spot. That already puts you ahead of most people who only think about change 😁</p>
+    <p>You'll get an email with your access link to the training. As you go through Module 1 you'll be guided to download Telegram. Heard of it?</p>
+  </div>
+  <p>Then: explain it's a more direct line since IG gets busy, send your Telegram link, &amp; let them know you'll pop them into a 3-way chat with your mentor so they're fully supported.</p>
+
+  <h3>Re-engagement pass (parked leads, monthly)</h3>
+  <p>One touch, honest &amp; warm. Pick whichever fits the history:</p>
+  <div class="bubble"><p>Hey <span class="ph">[NAME]</span>, you crossed my mind today. Back in <span class="ph">[MONTH]</span> you were looking at building something of your own. Has anything shifted since then?</p></div>
+  <div class="bubble"><p>Hey <span class="ph">[NAME]</span>! Checking in one more time because I know timing is everything. Still curious about the online business thing, or fully off the radar now?</p></div>
+  <p>If nothing after one follow-up, they stay parked. No third act.</p>
+</section>
+
+<hr class="divider">
+
+<!-- ==================== 04 COMMON QUESTIONS ==================== -->
+<section id="questions">
+  <p class="kicker">04 /</p>
+  <h2>Common questions</h2>
+  <p class="lead">The pattern, kept exactly: <strong>acknowledge → one short answer → redirect to the masterclass.</strong> Never write an essay in the DMs. If you're typing paragraph three, stop.</p>
+
+  <details><summary>"What exactly is this?"</summary><div class="inner"><div class="bubble"><p>Great question. Short version: we help people build a leveraged online income with a physical wellness product &amp; automated marketing systems.</p><p>The masterclass walks the whole model step by step. Want me to send it?</p></div></div></details>
+  <details><summary>"How much money can I make?"</summary><div class="inner"><div class="bubble"><p>Totally fair question. Honestly, it depends on the person &amp; the effort they put in.</p><p>The masterclass breaks down how the model works &amp; how people earn through it. Want the full breakdown?</p></div></div></details>
+  <details><summary>"Is this affiliate marketing?"</summary><div class="inner"><div class="bubble"><p>Yes! A form of it, but different from the typical low-ticket stuff you see online.</p><p>The training explains the structure &amp; why it works the way it does. Want me to send it over?</p></div></div></details>
+  <details><summary>"Is this a pyramid scheme?"</summary><div class="inner"><div class="bubble"><p>I get why people ask that. The difference: real product, direct sales model that's been around for decades.</p><p>The masterclass lays the structure out clearly so you can judge for yourself. Happy to send it if you're curious.</p></div></div></details>
+  <details><summary>"How much is it?"</summary><div class="inner"><div class="bubble"><p>Honestly? It might be nothing, because it might not be a fit for you. The free masterclass shows what it is &amp; the options if you choose to move forward. Start there &amp; see.</p></div></div></details>
+  <details><summary>"Do I need experience?"</summary><div class="inner"><div class="bubble"><p>Nope, no specific background needed. It's more about being coachable &amp; willing to learn a simple system.</p><p>The masterclass breaks down exactly what's required. Want me to send it?</p></div></div></details>
+  <details><summary>"How much time does it take?"</summary><div class="inner"><div class="bubble"><p>It's flexible, which is one of the best parts. People build it alongside what they're already doing.</p><p>The masterclass shows what it looks like depending on your goals. Want it?</p></div></div></details>
+  <details><summary>"Do I have to be on social media?"</summary><div class="inner"><div class="bubble"><p>You don't have to be an influencer, promise 😂 It's about simple systems that attract people.</p><p>The training explains exactly how. Want me to send it over?</p></div></div></details>
+  <details><summary>"Do I have to sell to people?"</summary><div class="inner"><div class="bubble"><p>Nope. No chasing, no convincing. It's guiding people who are already curious.</p><p>The masterclass shows the process step by step. Want it?</p></div></div></details>
+  <details><summary>"Do I have to buy the product?"</summary><div class="inner"><div class="bubble"><p>That's one the Discovery Process covers properly. The masterclass walks through how the system works &amp; what next steps look like. Want me to send it?</p></div></div></details>
+  <details><summary>"I need to think about it."</summary><div class="inner"><div class="bubble"><p>Of course. Quick question so I can actually help: is it the timing, the fit, or something else?</p></div></div></details>
+  <details><summary>"How much have YOU made with this?"</summary><div class="inner"><p>The honest re-entry-season answer, &amp; it holds posture precisely because it's true:</p><div class="bubble"><p>Fair question! Honest answer: I'm building this in real time. Three years of starts &amp; restarts, two surrogacy journeys in between, &amp; I'm still here, still building, with the best training &amp; mentorship I've ever been part of behind me.</p><p>&amp; truthfully, my pace was never going to be your pace. The masterclass shows how the model itself creates income. Want me to send it?</p></div></div></details>
+  <details><summary>"I didn't understand the video."</summary><div class="inner"><div class="bubble"><p>Totally get it, there's a lot in there. Let me ask you this instead: what made you watch it? What were you hoping to see?</p></div><p>Their answer tells you what actually matters to them, which beats re-explaining the video every time.</p></div></details>
+  <details><summary>"I've failed at things like this before."</summary><div class="inner"><div class="bubble"><p>Honestly? Same. Starts &amp; restarts are part of my story too.</p><p>Can I ask, what made you look at this one anyway? What feels different this time?</p></div><p>They build the case for themselves, in their own words. Never build it for them.</p></div></details>
+</section>
+
+<hr class="divider">
+
+<!-- ==================== 05 SPECIAL LANES ==================== -->
+<section id="lanes">
+  <p class="kicker">05 /</p>
+  <h2>Special lanes</h2>
+
+  <h3>Engagement leads (FAITH commenters &amp; story replies)</h3>
+  <p>These leads arrive with zero context: no form answers, no stated goal, just a comment &amp; curiosity. The automated ladder runs the first 24 hours; this lane is for when they reply with something real &amp; the conversation becomes human.</p>
+  <p><strong>The question ladder, one at a time, never stacked:</strong></p>
+  <ol class="clean">
+    <li><strong>"What made you comment?"</strong> (the automation already asks this; if unanswered, it's your first human question)</li>
+    <li><strong>"What's your world like right now, work-wise?"</strong> (their version of the form's Q1)</li>
+    <li><strong>"How long have you been feeling that pull toward something different?"</strong> (names the pull without diagnosing)</li>
+    <li><strong>"Have you looked at online business before, or is this new territory?"</strong> (scars or fresh eyes, changes your framing)</li>
+    <li>Then the standard permission ask → watch-by commitment → link. Same flow as Stage 1 from there.</li>
+  </ol>
+  <div class="note">
+    <p>These people asked for less than a form lead did. Slower warmth, lighter touches, &amp; the word faith never appears as something for them to type back (it re-triggers the automation). Faith openness is a signal here, not a sales angle. If God comes up naturally, that's a real conversation &amp; it gets treated like one, never as a hook.</p>
+    <p><strong>"How soon" beats "when."</strong> "How soon do you think you could watch it?" pulls the answer toward tonight; "when will you watch it?" pulls it toward someday.</p>
+  </div>
+
+  <h3>The product-first lane (they just want the water)</h3>
+  <p>Some leads were never business leads. They're curious about the water: health season, someone they love is sick, a story that stuck. Spot it early ("what caught your attention?" answered with health talk, not income talk) &amp; serve it as what it is.</p>
+  <ul class="clean">
+    <li><strong>Welcome it, never redirect it.</strong> Wanting the product without the business is a complete, excellent outcome: "Honestly, lots of people start exactly there, &amp; some of my favourite people never touch the business side at all."</li>
+    <li>Move the conversation to what the water's been for you &amp; yours. Hedged personal anecdotes &amp; the real science framing only. No cures, no claims, ever, &amp; if THEY make a big health claim, gently don't let it stand.</li>
+    <li>The machine conversation (models, pricing, ordering) goes to a call or voice notes, not a DM essay. Same rule as everything: use the tool, don't be the tool.</li>
+    <li>Track them as <strong>PRODUCT</strong> on the sheet so business follow-ups never land on them. A product person nurtured warmly sometimes asks about the business later, on their own. That's the only version of that conversion worth having.</li>
+  </ul>
+
+  <h3>When it wobbles: quick saves</h3>
+  <p><strong>They ghost mid-convo:</strong> run the ladder for whatever stage they're at. Nothing personal. Busy isn't a no.</p>
+  <p><strong>They get overly eager &amp; want to skip steps:</strong> slow it down, kindly.</p>
+  <div class="bubble"><p>Love the energy! Before anything else, watch the masterclass. It answers 90% of what you'd ask me &amp; you'll know fast if this is for you. Deal?</p></div>
+  <p><strong>They push for everything explained in the DMs:</strong> don't.</p>
+  <div class="bubble"><p>Honestly, I could type for an hour &amp; still explain it worse than the training does. It's 48 minutes. Watch it &amp; then let's talk about what stood out.</p></div>
+  <p><strong>They're negative or combative:</strong> no fight frame, ever. One line &amp; release:</p>
+  <div class="bubble"><p>No worries at all, it's clearly not for you &amp; that's completely fine. Wishing you the best!</p></div>
+</section>
+
+<hr class="divider">
+
+<!-- ==================== 06 DAILY RHYTHM ==================== -->
+<section id="rhythm">
+  <p class="kicker">06 /</p>
+  <h2>The daily <span style="font-family:'Pinyon Script',cursive; font-weight:400; font-size:1.35em; color:var(--forest);">rhythm</span></h2>
+  <p class="lead">Twenty to forty focused minutes a day. The system does the heavy lifting; this routine keeps the human side moving.</p>
+
+  <h3>Lead statuses</h3>
+  <p>One status per lead, tracked on the lead sheet. Also track the date of last touch &amp; which FU number they're on (0, 1, 2, 3). That's all the bookkeeping this needs.</p>
+  <div class="tablewrap">
+    <table>
+      <tr><th>Status</th><th>Meaning</th></tr>
+      <tr><td><code>NEW</code></td><td>Lead in, no conversation yet</td></tr>
+      <tr><td><code>CONVO</code></td><td>Talking, masterclass not sent yet</td></tr>
+      <tr><td><code>MC SENT</code></td><td>Masterclass link sent</td></tr>
+      <tr><td><code>WATCHED</code></td><td>They watched (or registered &amp; started)</td></tr>
+      <tr><td><code>NEXT STEPS</code></td><td>$99 Discovery introduced (voice note sent)</td></tr>
+      <tr><td><code>LINK SENT</code></td><td>Sign-up link delivered</td></tr>
+      <tr><td><code>SIGNED UP</code></td><td>Paid, in onboarding</td></tr>
+      <tr><td><code>PRODUCT</code></td><td>Water-first lead, no business follow-ups</td></tr>
+      <tr><td><code>PARKED</code></td><td>3 follow-ups done, no response. Monthly re-engagement list</td></tr>
+    </table>
+  </div>
+
+  <h3>The daily block</h3>
+  <p>Anchor it to the same time every day.</p>
+  <ol class="clean">
+    <li><strong>Celebrate &amp; onboard first (2 min).</strong> Any new sign-ups? They get today's warmest energy: congrats message, Telegram, 3-way chat with mentor. New sign-ups always outrank new leads.</li>
+    <li><strong>Hot conversations next (10 min).</strong> Anyone at LINK SENT or NEXT STEPS who replied: respond now, while they're warm. These are the closest to a decision.</li>
+    <li><strong>Fresh watchers (5 min).</strong> Every new watcher gets the one question: "What did you like best?" Same day, every time. This message converts more than anything else you'll send.</li>
+    <li><strong>New leads (5 min).</strong> Every new lead gets a first touch within 24 hours. Curiosity first, link second. Never the link in message one.</li>
+    <li><strong>Follow-up sweep (10 min).</strong> Filter the sheet: last touch 2+ days ago &amp; not parked. Send the next rung of their ladder. Update status &amp; FU count as you go.</li>
+    <li><strong>Close the app.</strong> When the sweep is done, you're done. Posture includes leaving. Lingering in the DMs reads as available; available all day reads as needing it.</li>
+  </ol>
+
+  <h3>The weekly pass (Fridays, 10 min)</h3>
+  <p>Run the 4 P's as questions, honestly:</p>
+  <div class="cards">
+    <div class="card"><b>Pipeline</b>How many new conversations started this week? If the number is low, the problem is ads or first touches, not closing.</div>
+    <div class="card"><b>Posture</b>Read back 3 convos. Who was asking the questions? Who sent the longest messages? If it was you, adjust next week.</div>
+    <div class="card"><b>Position</b>Are you framing the masterclass &amp; Discovery as the bridge to what they said they want, in their words?</div>
+    <div class="card"><b>Perspective</b>Score the week on activity (touches sent, convos started), not outcomes. Outcomes lag. Activity leads.</div>
+  </div>
+
+  <h3>The monthly pass (first Monday, 15 min)</h3>
+  <ul class="clean">
+    <li>Sweep the PARKED list. Everyone parked 30+ days ago gets one re-engagement message. One. If nothing, they stay parked.</li>
+    <li>Skim which follow-up rungs are actually getting replies. Keep what works, rewrite what's going stale. Scripts are guardrails, not handcuffs.</li>
+    <li><strong>Name the main thing.</strong> One sentence: what's the single highest-leverage problem this month? Usually it's pipeline. Most follow-up "problems" are symptoms of too few conversations. Spend the month's energy there &amp; consciously ignore the rest.</li>
+  </ul>
+
+  <h3>The quarterly pass (recertification, ~1 hour)</h3>
+  <ul class="clean">
+    <li>Re-read the whole system, start to finish. Back to the basics; advanced people never stop doing the basics.</li>
+    <li>Review 2 or 3 real conversations against the playbook. Where did I drift? Is the drift better or worse than the script? Keep improvements deliberately, cut accidents.</li>
+    <li>Check the numbers rung by rung: which follow-ups earn replies, where do leads stall, did the watch-by commitment actually lift watch rates?</li>
+    <li>One honest inner-game question: where am I currently accepting my own excuses?</li>
+  </ul>
+</section>
+
+<hr class="divider">
+
+<!-- ==================== 07 DON'T LIST ==================== -->
+<section id="rules">
+  <p class="kicker">07 /</p>
+  <h2>The don't list</h2>
+  <p class="lead">Standing rules, non-negotiable, no matter what any script book says.</p>
+  <div class="deep">
+    <ul>
+      <li><strong>No cold DMs to strangers.</strong> Inbound hands-raised only.</li>
+      <li><strong>No fake urgency,</strong> fake scarcity, or manufactured busyness.</li>
+      <li><strong>No income promises.</strong> Income questions go to the masterclass.</li>
+      <li><strong>No health claims for the product.</strong> Hedged personal anecdotes only.</li>
+      <li><strong>No diagnosing her</strong> ("stuck," "burnt out," "you hate your job"). Write to the pull, not the complaint.</li>
+      <li><strong>No arguing with skeptics.</strong> One warm line &amp; release.</li>
+      <li><strong>No follow-up from an empty tank.</strong> Real energy or none. One skipped day costs nothing; a forced, off-energy message costs posture.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span class="fscript">the fortune is in the follow-up</span>
+  <p>Every lead has a stage. Every stage has a ladder. The daily decision is just: what stage, which rung. And that's that.</p>
+  <p class="brand">Innovation with Ashley</p>
+</footer>
+
+</body>
+</html>
